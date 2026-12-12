@@ -149,24 +149,36 @@ kbd{font-family:var(--mono);font-size:11px;background:rgba(239,237,230,.08);colo
 .stair i.e{background:transparent}.stair i.s{background:var(--signal)}
 
 .pp{grid-area:pp;height:360px;overflow:hidden}
-.steps{position:absolute;left:24px;right:24px;bottom:23px;height:260px;display:flex;align-items:flex-end;border-bottom:1px solid var(--line2)}
+.steps{position:absolute;left:24px;right:24px;bottom:24px;height:248px;display:flex;align-items:flex-end}
+.steps::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:rgba(239,237,230,.15)}
 .step{flex:1;position:relative;display:flex;flex-direction:column;cursor:pointer;animation:rise .9s var(--ease) both}
 .step:nth-child(2){animation-delay:.07s}.step:nth-child(3){animation-delay:.14s}.step:nth-child(4){animation-delay:.21s}.step:nth-child(5){animation-delay:.28s}
 @keyframes rise{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
-.step .tr{height:40px;font-size:12px;transition:filter .2s}
-.step .rs{flex:1;position:relative;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.01));border-left:1px solid var(--line);transition:background .3s}
-.step .c{font-size:32px;font-weight:500;letter-spacing:-.04em;padding:12px 14px 0;display:block}
-.step .s{font-family:var(--mono);font-size:11px;color:var(--mute);padding:8px 14px 0;display:block}
+.step{border-left:1px solid rgba(29,29,32,.5)}.step:first-child{border-left:0}
+.step .tr{height:40px;font-size:12px;gap:12px;letter-spacing:0;text-transform:none;box-shadow:inset 0 0 0 1px rgba(239,237,230,.08);transition:filter .2s}
+.step .tr .n{opacity:1}.step .tr .r{opacity:1}
+.step.st5 .tr{background:linear-gradient(90deg,#F23F10,#FF6A3D);color:rgba(239,237,230,.9)}.step.st5 .tr .n{opacity:.6}.step.st5 .tr .r{opacity:.7}
+.step .rs{flex:1;position:relative;background:
+  linear-gradient(180deg,rgba(239,237,230,.09),transparent) 0 0/100% 60px no-repeat,
+  linear-gradient(90deg,rgba(239,237,230,.06),transparent) 0 0/40px 100% no-repeat,
+  repeating-linear-gradient(135deg,transparent 0 6.07px,rgba(239,237,230,.09) 6.07px 7.07px),
+  linear-gradient(180deg,rgba(58,58,63,.55),rgba(58,58,63,.15));transition:filter .3s}
+.step .c{font-size:32px;line-height:32px;font-weight:500;letter-spacing:-.04em;padding:10px 14px 0;display:block}
+.step .s{font-family:var(--mono);font-size:11px;line-height:14px;color:rgba(239,237,230,.42);padding:4px 14px 0;display:block}
+.step.st4 .s{color:rgba(239,237,230,.6)}
 .step:hover .tr{filter:brightness(1.25)}
-.step:hover .rs{background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.02))}
+.step:hover .rs{filter:brightness(1.18)}
 .step.sel .rs{box-shadow:inset 0 0 0 1px rgba(239,237,230,.35)}
-.step .node{position:absolute;left:-4px;top:-26px;width:8px;height:8px;background:var(--bone);opacity:.8}
-.step .guide{position:absolute;left:0;right:0;top:-22px;border-top:1px dashed rgba(239,237,230,.3)}
-.step .vguide{position:absolute;left:0;top:-22px;height:22px;border-left:1px dashed rgba(239,237,230,.3)}
-.step.cur .node{background:var(--signal);opacity:1;width:10px;height:10px;left:-5px;top:-27px;animation:pulse 2.4s ease-out infinite}
+.step .node{position:absolute;left:0;top:-26px;width:8px;height:8px;background:var(--bone);opacity:.8;z-index:1}
+.step .guide{position:absolute;left:4px;right:-4px;top:-22px;height:1px;background:repeating-linear-gradient(90deg,rgba(239,237,230,.35) 0 3px,transparent 3px 7px)}
+.step.st5 .guide{right:-28px}
+.step .vguide{position:absolute;left:4px;top:-22px;height:22px;width:1px;background:repeating-linear-gradient(180deg,rgba(239,237,230,.35) 0 3px,transparent 3px 7px)}
+.step.cur .node{background:var(--signal);opacity:1;width:10px;height:10px;left:-1px;top:-27px}
+.step.cur .node{box-shadow:0 0 8px 3px rgba(255,79,31,.45);animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 5px 1px rgba(255,79,31,.3)}}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,79,31,.55)}70%{box-shadow:0 0 0 10px rgba(255,79,31,0)}100%{box-shadow:0 0 0 0 rgba(255,79,31,0)}}
-.st1{height:42%}.st2{height:56%}.st3{height:70%}.st4{height:84%}.st5{height:98%}
-.st5 .rs{background:linear-gradient(180deg,rgba(255,79,31,.12),rgba(255,255,255,.01))}
+.st1{height:104px}.st2{height:140px}.st3{height:176px}.st4{height:212px}.st5{height:248px}
+
 .tip{position:absolute;z-index:5;pointer-events:none;background:#232327;border:1px solid var(--line2);border-radius:4px;padding:10px 12px;font-family:var(--mono);font-size:11px;line-height:1.6;opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s;white-space:nowrap}
 .tip.show{opacity:1;transform:none}
 
@@ -667,7 +679,7 @@ function pipeline(){
     <div class="step st${i+1}${i===3?' cur':''}${S.stage0===i+1?' sel':''}" data-i="${i+1}">
       <span class="guide"></span><span class="vguide"></span><span class="node"></span>
       <div class="tread tr s${i+1}"><span class="n">0${i+1}</span>${n}<span class="r">${i===3?'80%':i===4?'→':'✓'}</span></div>
-      <div class="rs hatch"><span class="c" data-v="${v[i]}">0</span><span class="s">${s[i]}</span></div>
+      <div class="rs"><span class="c" data-v="${v[i]}">0</span><span class="s">${s[i]}</span></div>
     </div>`).join('');
   $$('#steps .c').forEach(c=>count(c,+c.dataset.v,700));
   $$('#steps .step').forEach(st=>{
