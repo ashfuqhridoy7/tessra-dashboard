@@ -92,7 +92,10 @@ kbd{font-family:var(--mono);font-size:11px;background:rgba(239,237,230,.08);colo
 .tabs button:hover{color:var(--bone)}
 .tabs button.on{color:var(--bone);border-color:var(--signal)}
 .badge{font-family:var(--mono);font-size:11px;border:1px solid var(--line2);border-radius:3px;padding:3px 7px;transition:all .3s}
-.hatch{background:repeating-linear-gradient(135deg,transparent 0 6px,rgba(239,237,230,var(--h,.05)) 6px 7px)}
+.hatch{background:linear-gradient(90deg,#16161A 0%,rgba(22,22,26,.85) 55%,rgba(22,22,26,0) 100%),repeating-linear-gradient(135deg,transparent 0 6.07px,rgba(239,237,230,.138) 6.07px 7.07px),rgba(29,29,32,.5)}
+.tread.pt{height:40px;font-size:12px;gap:12px;letter-spacing:0;text-transform:none;box-shadow:inset 0 0 0 1px rgba(239,237,230,.08)}.tread.pt .n{opacity:1}
+.pt.s5{background:linear-gradient(90deg,#F23F10,#FF6A3D);color:rgba(239,237,230,.9)}.pt.s5 .n{opacity:.6}
+.vcard .tread.s5,.apcard .tread.s5{background:var(--t4);color:var(--bone)}.vcard .tread.s5::before,.apcard .tread.s5::before{content:"";width:6px;height:6px;background:var(--signal);order:-1}
 .muted{color:var(--mute);font-family:var(--mono);font-size:11px}
 .pips{display:inline-flex;gap:3px;vertical-align:middle;margin-right:12px}
 .pips i{width:7px;height:7px;background:rgba(239,237,230,.18)}.pips i.on{background:var(--bone)}
@@ -158,7 +161,8 @@ kbd{font-family:var(--mono);font-size:11px;background:rgba(239,237,230,.08);colo
 .step .tr{height:40px;font-size:12px;gap:12px;letter-spacing:0;text-transform:none;box-shadow:inset 0 0 0 1px rgba(239,237,230,.08);transition:filter .2s}
 .step .tr .n{opacity:1}.step .tr .r{opacity:1}
 .step.st5 .tr{background:linear-gradient(90deg,#F23F10,#FF6A3D);color:rgba(239,237,230,.9)}.step.st5 .tr .n{opacity:.6}.step.st5 .tr .r{opacity:.7}
-.step .rs{flex:1;position:relative;background:
+.step .rs{flex:1;position:relative}
+.riser,.step .rs{background:
   linear-gradient(180deg,rgba(239,237,230,.09),transparent) 0 0/100% 60px no-repeat,
   linear-gradient(90deg,rgba(239,237,230,.06),transparent) 0 0/40px 100% no-repeat,
   repeating-linear-gradient(135deg,transparent 0 6.07px,rgba(239,237,230,.09) 6.07px 7.07px),
@@ -219,15 +223,15 @@ td small{display:block;font-family:var(--mono);font-size:10px;color:var(--mute);
 @keyframes blink{50%{opacity:.35}}
 
 /* page: stage strip (requests) */
-.strip{display:grid;grid-template-columns:repeat(5,1fr);align-items:end;gap:0;margin-bottom:16px;height:118px}
-.strip button{display:flex;flex-direction:column;text-align:left;border:1px solid var(--line);border-right:0;transition:filter .2s,box-shadow .2s;overflow:hidden}
-.strip button:last-child{border-right:1px solid var(--line)}
-.strip button .tread{height:30px;width:100%}
-.strip button .bd{flex:1;width:100%;padding:10px 14px;display:flex;align-items:baseline;gap:8px;--h:.045}
-.strip button .bd b{font-size:26px;font-weight:500;letter-spacing:-.04em}
+.strip{display:grid;grid-template-columns:repeat(5,1fr);align-items:end;gap:0;margin-bottom:16px;height:168px;border-bottom:1px solid rgba(239,237,230,.15)}
+.strip button{display:flex;flex-direction:column;text-align:left;border-left:1px solid rgba(29,29,32,.5);transition:filter .2s,box-shadow .2s;overflow:hidden}
+.strip button:first-child{border-left:0}
+.strip button .tread{width:100%}
+.strip button .bd{flex:1;width:100%;padding:10px 14px;display:flex;align-items:baseline;gap:8px}
+.strip button .bd b{font-size:32px;line-height:32px;font-weight:500;letter-spacing:-.04em}
 .strip button:hover{filter:brightness(1.2)}
 .strip button.on{box-shadow:inset 0 0 0 1px rgba(239,237,230,.5)}
-.strip button:nth-child(1){height:70%}.strip button:nth-child(2){height:77%}.strip button:nth-child(3){height:85%}.strip button:nth-child(4){height:92%}.strip button:nth-child(5){height:100%}
+.strip button:nth-child(1){height:58%}.strip button:nth-child(2){height:68.5%}.strip button:nth-child(3){height:79%}.strip button:nth-child(4){height:89.5%}.strip button:nth-child(5){height:100%}
 
 /* vendor cards */
 .vgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
@@ -303,10 +307,10 @@ select option{background:#1A1A1D}
 .sw{width:38px;height:22px;border-radius:11px;background:var(--t4);position:relative;transition:background .25s;flex:none}
 .sw::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:var(--bone);transition:transform .25s var(--ease)}
 .sw.on{background:var(--bone)}.sw.on::after{transform:translateX(16px);background:#141416}
-.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:end;height:390px;margin:18px 24px 8px;position:relative}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:end;height:390px;border-bottom:1px solid rgba(239,237,230,.15);margin:18px 24px 8px;position:relative}
 .fstep{display:flex;flex-direction:column;border:1px solid var(--line);border-right:0;overflow:hidden;position:relative}
-.fstep:last-child{border-right:1px solid var(--line)}
-.fstep .tread{height:32px}
+
+.fstep{border:0;border-left:1px solid rgba(29,29,32,.5)}.fstep:first-child{border-left:0}
 .fstep .bd{flex:1;padding:12px;display:flex;flex-direction:column;gap:8px;--h:.045}
 .fstep label{font-family:var(--mono);font-size:9px;color:var(--mute);letter-spacing:.06em;text-transform:uppercase}
 .fstep .inp{height:30px;font-size:12px;padding:0 8px}
@@ -411,11 +415,11 @@ select option{background:#1A1A1D}
     <section class="view" id="v-overview">
       <div class="grid">
         <div class="panel kpi" data-go="requests"><div class="tread s1"><span class="n">01</span>Open requests<span class="r">+3 today</span></div>
-          <div class="body hatch" style="--h:.035"><div class="v" id="kOpen">24</div><div class="chart bars" id="bars"></div><div class="d"><i></i><span>9 new · 15 in flight</span></div></div></div>
+          <div class="body hatch"><div class="v" id="kOpen">24</div><div class="chart bars" id="bars"></div><div class="d"><i></i><span>9 new · 15 in flight</span></div></div></div>
         <div class="panel kpi" data-go="approvals"><div class="tread s2"><span class="n">02</span>Avg. approval<span class="r">3× faster</span></div>
-          <div class="body hatch" style="--h:.035"><div class="v">4h 12m</div><div class="chart track" id="track"></div><div class="d"><i></i>target 8h</div></div></div>
+          <div class="body hatch"><div class="v">4h 12m</div><div class="chart track" id="track"></div><div class="d"><i></i>target 8h</div></div></div>
         <div class="panel kpi k3" data-go="requests"><div class="tread"><span class="n">03</span>Overdue<span class="r">clear</span></div>
-          <div class="body hatch" style="--h:.035"><div class="v">0</div><div class="chart dots" id="dots"></div><div class="d"><i></i>24 of 24 on time</div></div></div>
+          <div class="body hatch"><div class="v">0</div><div class="chart dots" id="dots"></div><div class="d"><i></i>24 of 24 on time</div></div></div>
         <div class="panel kpi k4" data-go="vendors"><div class="tread s5"><span class="n">04</span>Onboarded · May<span class="r">+38%</span></div>
           <div class="body"><div class="v" id="kDone">38</div><div class="chart stair" id="stair"></div><div class="d"><i></i>vs 27 in April</div></div></div>
 
@@ -713,7 +717,7 @@ let ai=0;setInterval(()=>{if(document.hidden)return;const a=ambient[ai++%ambient
 
 /* ---------- requests page ---------- */
 function rStrip(){
-  $('#rStrip').innerHTML=STAGES.map((n,i)=>{const c=V.filter(v=>v.stage===i+1).length;return `<button class="${S.stage===i+1?'on':''}" data-s="${i+1}"><div class="tread s${i+1}"><span class="n">0${i+1}</span>${n}</div><div class="bd hatch"><b>${c}</b><span class="muted">${i===4?'this month':'open'}</span></div></button>`}).join('');
+  $('#rStrip').innerHTML=STAGES.map((n,i)=>{const c=V.filter(v=>v.stage===i+1).length;return `<button class="${S.stage===i+1?'on':''}" data-s="${i+1}"><div class="tread pt s${i+1}"><span class="n">0${i+1}</span>${n}</div><div class="bd riser"><b>${c}</b><span class="muted">${i===4?'this month':'open'}</span></div></button>`}).join('');
 }
 $('#rStrip').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.stage=S.stage===+b.dataset.s?null:+b.dataset.s;requests()};
 function chips(el,items,val){$(el).innerHTML=items.map(([k,l,c])=>`<button class="chip${val===k?' on':''}" data-k="${k}">${l}${c!=null?` <span class="c">${c}</span>`:''}</button>`).join(' ')}
@@ -818,8 +822,8 @@ $('#lCopy').onclick=async()=>{const csv=['day,time,event,actor,type',...LOG.map(
 $('#sNav').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#sNav button').forEach(x=>x.classList.toggle('on',x===b));$$('.spane').forEach(p=>p.classList.toggle('on',p.id==='p-'+b.dataset.p))};
 $('#sSave').onclick=()=>{const n=$('#sName').value.trim()||'Workspace';$('#wsName').textContent=n;log(`Workspace renamed to ${n}`,'You','system');toast('Workspace saved')};
 function flow(){
-  $('#flow').innerHTML=FLOW.map((f,i)=>`<div class="fstep${f.on?'':' off'}" data-i="${i}"><div class="tread s${i+1}"><span class="n">0${i+1}</span>${f.n}${i>0&&i<4?`<span class="r"><button class="sw${f.on?' on':''}" data-step="${i}" style="transform:scale(.75)" aria-label="Toggle ${f.n}"></button></span>`:''}</div>
-    <div class="bd hatch"><label>Owner</label><select class="inp" data-f="o">${['Requester','Legal','Finance','Ops','System'].map(o=>`<option${o===f.o?' selected':''}>${o}</option>`).join('')}</select>
+  $('#flow').innerHTML=FLOW.map((f,i)=>`<div class="fstep${f.on?'':' off'}" data-i="${i}"><div class="tread pt s${i+1}"><span class="n">0${i+1}</span>${f.n}${i>0&&i<4?`<span class="r"><button class="sw${f.on?' on':''}" data-step="${i}" style="transform:scale(.75)" aria-label="Toggle ${f.n}"></button></span>`:''}</div>
+    <div class="bd riser"><label>Owner</label><select class="inp" data-f="o">${['Requester','Legal','Finance','Ops','System'].map(o=>`<option${o===f.o?' selected':''}>${o}</option>`).join('')}</select>
     <label>When</label><input class="inp" data-f="c" value="${esc(f.c)}"><label>SLA · hours</label><input class="inp" type="number" min="0" data-f="h" value="${f.h}"></div></div>`).join('');
 }
 $('#flow').onclick=e=>{const b=e.target.closest('[data-step]');if(!b)return;const f=FLOW[+b.dataset.step];f.on=!f.on;flow()};
@@ -845,7 +849,7 @@ function openDrawer(id){
   $('#dId').textContent=`${v.id} · ${v.type.toUpperCase()}`;$('#dTitle').textContent=v.n;
   const docs=DOCS.filter(d=>d.v===v.n),ev=LOG.filter(e=>e.v===v.n).slice(0,4);
   $('#dBody').innerHTML=`
-    <div class="trk">${STAGES.map((s,i)=>`<div class="${i+1>v.stage?'todo':''}"><div class="tread ${i+1<=v.stage?'s'+(i+1):''}">0${i+1} ${s}</div><div class="bd hatch"></div></div>`).join('')}</div>
+    <div class="trk">${STAGES.map((s,i)=>`<div class="${i+1>v.stage?'todo':''}"><div class="tread ${i+1<=v.stage?'s'+(i+1):''}">0${i+1} ${s}</div><div class="bd riser"></div></div>`).join('')}</div>
     <div class="facts"><div>Stage<b>${STAGES[v.stage-1]}</b></div><div>Owner<b>${esc(v.owner)}</b></div><div>Category<b>${esc(v.cat)}</b></div><div>Risk<b>${esc(v.risk)}</b></div><div>Value<b>${money(v.spend)} / yr</b></div><div>Updated<b>${esc(v.u)}</b></div></div>
     <div class="dsec">Documents · ${docs.length}</div><ul class="dlist">${docs.map(d=>`<li><span class="ficon"><b>${esc(d.fmt)}</b></span>${esc(d.n)}${tag(...DST[d.st])}</li>`).join('')||'<li class="muted">NO DOCUMENTS YET</li>'}</ul>
     <div class="dsec">Recent activity</div><ul class="dlist">${ev.map(e=>`<li><span class="muted" style="width:70px">${esc(e.t)}</span>${esc(e.ev)}</li>`).join('')||'<li class="muted">NO EVENTS YET</li>'}</ul>`;
